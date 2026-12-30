@@ -68,9 +68,10 @@ Run SimHub normally. If you encounter permission-related issues, try running it 
 
 ### 5. Enable the plugin
 
-* Open **Settings → Plugins**
-* Find **G923 LED Plugin**
-* Make sure the plugin is enabled
+* In SimHub, click **Add/remove features** (bottom left)
+* Search for **G923**
+* Turn on **G923 LED Plugin** and **Show in left main menu**, then click **OK**
+* Open the **G923 LED** page and click **Test LEDs**
 
 The LEDs will activate automatically when telemetry data is received from a supported game.
 
