@@ -14,18 +14,23 @@
 
 ---
 
-# 🎥 Video Demonstration
+# 🎥 Videos
 
-Watch the plugin in action on YouTube:
+**Setup tutorial** – download, installation, LED test and BeamNG.drive configuration, step by step:
+
+[![Setup tutorial on YouTube](https://img.youtube.com/vi/AYazpBDb64M/hqdefault.jpg)](https://www.youtube.com/watch?v=AYazpBDb64M)
+
+🇵🇱 [Instrukcja po polsku](https://www.youtube.com/watch?v=IbgBhvqOUmo)
+
+**The plugin in action:**
 
 [![Watch on YouTube](https://img.youtube.com/vi/9YcS7Mn_sfI/hqdefault.jpg)](https://www.youtube.com/watch?v=9YcS7Mn_sfI)
 
-The video demonstrates plugin installation, SimHub configuration, and RPM LED operation on the Logitech G923 wheel.
-
+---
 
 # 📥 Download
 
-Required files:
+Download the zip file from the [latest release](https://github.com/grzesiug/Logitech-G923-RPM-LED-controller/releases/latest) and unpack it. It contains the required files:
 
 * **G923LedPlugin.dll**
 * **HidSharp.dll**
@@ -33,6 +38,8 @@ Required files:
 ---
 
 # 🔧 Installation
+
+Prefer video? Watch the [setup tutorial](https://www.youtube.com/watch?v=AYazpBDb64M) ([po polsku](https://www.youtube.com/watch?v=IbgBhvqOUmo)).
 
 ### 1. Locate your SimHub folder
 
