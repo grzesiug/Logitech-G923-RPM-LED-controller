@@ -1,10 +1,12 @@
 # 🚀 Features
 
-✅ **Automatic interface detection** – the plugin tests all HID interfaces of your Logitech G923 and automatically selects the one that accepts LED commands. Works with both **PlayStation/PC** and **Xbox/PC** versions of the wheel.
+✅ **Automatic interface detection** – the plugin finds the interface of your wheel that controls the LEDs. Works with the **PlayStation/PC** and **Xbox/PC** versions of the Logitech G923, and should also work with the **G29**, which uses the same LED protocol as the PlayStation version.
 
-✅ **Native SimHub integration** – LED behavior is fully configurable through the standard SimHub RPM LED settings. The plugin automatically uses the RPM LED configuration defined in SimHub.
+✅ **Native SimHub integration** – the LEDs follow SimHub's own redline and shift light settings, per car and per gear.
 
 ✅ **Real-time RPM LEDs** – LEDs react instantly to engine RPM data provided by SimHub.
+
+✅ **Plugin panel** – connection status, LED test button, blink settings and optional diagnostics.
 
 ✅ **Zero configuration** – simply install the required files, close Logitech G HUB, and launch SimHub.
 
@@ -71,28 +73,32 @@ The LEDs will activate automatically when telemetry data is received from a supp
 
 The plugin reads RPM data directly from SimHub and controls the five RPM LEDs built into the Logitech G923 wheel.
 
-Unlike earlier versions, LED behavior is no longer hardcoded. The plugin now follows the RPM LED configuration configured in SimHub, including:
+LED behavior follows the settings of the current car in SimHub:
 
-* RPM activation thresholds
-* Progressive LED lighting
-* Shift indicator settings
-* Blinking behavior
-* LED timing and animation settings
+* The LEDs light up one by one through the **shift light 1** and **shift light 2** ranges.
+* At the **redline** (including per-gear redlines) all LEDs blink.
+* If SimHub has no redline for the car, the LEDs run from 65% to 95% of the maximum RPM.
 
-This allows you to customize the LEDs using SimHub's familiar interface without modifying or recompiling the plugin.
+If the wheel is unplugged, the plugin reconnects on its own.
 
 ---
 
 # ⚙️ Configuration
 
-All LED settings are configured directly within SimHub:
+RPM ranges are configured in SimHub:
 
-**Settings → Car settings → Redline and shift lights
+**Settings → Car settings → Redline and shift lights**
 
-The plugin automatically synchronizes with your SimHub RPM LED configuration.
 <img width="1187" height="578" alt="settings" src="https://github.com/user-attachments/assets/47bbe08e-df7c-4c8f-8412-8ecdb5482856" />
 
-No source-code modifications are required.
+The **G923 LED** page in the SimHub left menu contains the plugin's own options:
+
+* **Test LEDs** – lights the LEDs one by one and then blinks, without a game running.
+* **Show RPM on the wheel LEDs** – turns the LEDs on or off.
+* **Blink at redline** and **Blink interval** – on Xbox/PC wheels the interval is at least 200 ms to protect force feedback.
+* **Write detailed diagnostics to the SimHub log** – turn this on before reporting a problem.
+
+LED brightness cannot be changed.
 
 
 ---
@@ -101,6 +107,7 @@ No source-code modifications are required.
 
 ### 🔌 LEDs do not respond
 
+* Open the **G923 LED** page in SimHub: it shows whether the wheel is connected. Try **Test LEDs**.
 * Verify that SimHub is receiving RPM telemetry from the game.
 * Ensure the plugin is enabled in SimHub.
 * Make sure `HidSharp.dll` is present in the SimHub folder.
@@ -126,9 +133,22 @@ Check whether the RPM gauge in SimHub updates while the game is running. Some ga
 
 ---
 
+# 🛠️ Building
+
+Requires the .NET SDK and an installed SimHub.
+
+```
+dotnet build G923LedPlugin.csproj -c Release
+dotnet test tests/G923LedPlugin.Tests.csproj
+```
+
+If SimHub is not in the default folder, add `-p:SimHubPath="D:\SimHub"` to the build command.
+
+---
+
 # 📝 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
 
 You are free to use, modify, and distribute the software under the terms of the license.
 

@@ -4,31 +4,25 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>G923LedPlugin</AssemblyName>
     <RootNamespace>G923LedPlugin</RootNamespace>
+    <Version>1.4.0</Version>
+    <UseWPF>true</UseWPF>
     <Nullable>disable</Nullable>
     <LangVersion>9</LangVersion>
     <Optimize>true</Optimize>
+    <!-- Other SimHub location: dotnet build -p:SimHubPath="D:\SimHub" -->
+    <SimHubPath Condition="'$(SimHubPath)' == ''">C:\Program Files (x86)\SimHub</SimHubPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="HidSharp" Version="2.6.4" />
   </ItemGroup>
 
-  <!-- Referencje do SimHub — zmień ścieżkę jeśli SimHub jest gdzie indziej -->
   <ItemGroup>
-    <Reference Include="SimHub.Plugins">
-      <HintPath>C:\Program Files (x86)\SimHub\SimHub.Plugins.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="GameReaderCommon">
-      <HintPath>C:\Program Files (x86)\SimHub\GameReaderCommon.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="log4net">
-      <HintPath>C:\Program Files (x86)\SimHub\log4net.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+    <Reference Include="SimHub.Plugins" HintPath="$(SimHubPath)\SimHub.Plugins.dll" Private="false" />
+    <Reference Include="GameReaderCommon" HintPath="$(SimHubPath)\GameReaderCommon.dll" Private="false" />
+    <Reference Include="log4net" HintPath="$(SimHubPath)\log4net.dll" Private="false" />
+    <Reference Include="MahApps.Metro" HintPath="$(SimHubPath)\MahApps.Metro.dll" Private="false" />
   </ItemGroup>
-
-  <!-- Brak zewnętrznych paczek NuGet — używamy P/Invoke do hidapi.dll -->
 
 </Project>
